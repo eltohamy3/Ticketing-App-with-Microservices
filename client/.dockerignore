@@ -5,6 +5,7 @@ Dockerfile
 .dockerignore
 .git
 .gitignore
+.next
 .env
 .env.*
 
