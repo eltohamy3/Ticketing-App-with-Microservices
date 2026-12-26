@@ -15,7 +15,7 @@ import { NotFoundError } from "./errors/not-found-error";
 import { env } from "./config/env";
 const app = express();
 
-app.set ('trust proxy' , true);
+app.set ('trust proxy' , true); // the proxy is Nginx
 app.use(json());
 app.use(cookieSession({
   name : 'session' , 

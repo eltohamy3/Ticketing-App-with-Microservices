@@ -15,6 +15,6 @@ RUN npm install --omit=dev
 COPY . .
 
 
-# EXPOSE 3000
+EXPOSE 3000
 # start up command
-CMD [ "npm" , "start" ]
+CMD [ "npm" , "run" ,"dev" ]

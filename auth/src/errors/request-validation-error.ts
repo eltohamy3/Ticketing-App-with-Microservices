@@ -1,6 +1,5 @@
 import { ValidationError } from "express-validator";
 import { CustomError } from "./customError";
-import { CommonErrorStructure } from "./commenErrorStructure";
 
 export class RequestValidationError extends  CustomError{
   statusCode = 400;
