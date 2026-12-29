@@ -8,7 +8,7 @@ metadata:
 
 spec:
   ingressClassName: nginx
-  rules:
+  rules: 
   - host: ticketing.com
     http:
       paths:
@@ -33,10 +33,10 @@ spec:
       #       name: comments-srv
       #       port: 
       #         number: 4001
-      # - pathType: ImplementationSpecific
-      #   path: /?(.*)
-      #   backend:
-      #     service: 
-      #       name: client-srv
-      #       port: 
-      #         number: 3000
+      - pathType: ImplementationSpecific
+        path: /?(.*)
+        backend:
+          service: 
+            name: client-srv
+            port: 
+              number: 3000
