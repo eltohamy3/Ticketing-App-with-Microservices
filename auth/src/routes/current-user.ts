@@ -1,6 +1,6 @@
 import express from "express";
 
-import { currentUser } from "../middleware/current-user";
+import { currentUser } from "@eltoo-tickets/common";
 const router = express.Router();
 
 router.get("/api/users/currentuser",currentUser   , (req, res, next) => {

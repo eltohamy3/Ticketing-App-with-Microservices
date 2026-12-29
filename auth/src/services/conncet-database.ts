@@ -1,6 +1,6 @@
 import mongoose from "mongoose";
 import { env } from "../config/env";
-import { DatabaseConnectionError } from "../errors/database-connection-error";
+import { DatabaseConnectionError } from "@eltoo-tickets/common";
 
 
 export const  ConnectDatabase = async ()=>{

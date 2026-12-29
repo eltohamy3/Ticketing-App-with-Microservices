@@ -1,9 +1,8 @@
 import express, { Request, Response } from "express";
 import { body } from "express-validator";
-import { BadRequestError } from "../errors/bad-request-error";
+import { BadRequestError  , validateRequest} from "@eltoo-tickets/common";
 import { Password } from "../services/password";
 import { User } from "../models/user";
-import { validateRequest } from "../middleware/validate-request";
 import { generateAndSendJwt } from "../services/genrateAndSendJwt";
 
 const router = express.Router();

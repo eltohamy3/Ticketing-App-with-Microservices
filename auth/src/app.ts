@@ -10,8 +10,7 @@ import { signInRouter } from "./routes/signin";
 import { signOutRouter } from "./routes/signout";
 import { signUpRouter } from "./routes/signup";
 
-import { errorHandeler } from "./middleware/error-handler";
-import { NotFoundError } from "./errors/not-found-error";
+import { errorHandeler , NotFoundError } from "@eltoo-tickets/common";;
 import { env } from "./config/env";
 const app = express();
 
