@@ -11,9 +11,9 @@ route.post(
     body("title").trim().notEmpty().withMessage("you must supply a title"),
     body("price")
       .notEmpty()
-      .withMessage("you must supply a price")
-      .isNumeric()
-      .withMessage("price must be a Number"),
+      .withMessage("you must supply a price").toInt()
+      .isFloat( {gt: 0})
+      .withMessage("price must be a Number greater than zero"),
   ],
   validateRequest,
   async (req: Request, res: Response, next: NextFunction) => {
