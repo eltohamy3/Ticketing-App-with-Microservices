@@ -19,36 +19,47 @@ it ('can only be access if the user is signed in' , async()=>{
 
 });
 it("returns a status other than 401 if the user is signed in" ,async()=>{
-  
+  const cookie =  global.signup();
+    const response = await request(app).post('/api/tickets').set('Cookie' , cookie)
+    .send({});
+    expect(response.status).not.toEqual(401);
+
 
 })
 it ('returns an error if an invalid title is provided ' , async()=>{
-  // const cookie = await global.signup();
-  //   const response = await request(app).post('/api/tickets').set('Cookie' , cookie)
-  //   .send({});
-  //   expect(response.status).toEqual(400);
+  const cookie =  global.signup();
+    const response = await request(app).post('/api/tickets').set('Cookie' , cookie)
+    .send({
+      
+    }).expect(400);
 });
 
+
 it ('returns an error if an invalid price is provided ' , async()=>{
+  const cookie =  global.signup();
+    const response = await request(app).post('/api/tickets').set('Cookie' , cookie)
+    .send({
+      title : 'that is  a title'
+      
+    }).expect(400);
+    const response2 = await request(app).post('/api/tickets').set('Cookie' , cookie)
+    .send({
+      title : 'that is  a title',
+      price :"hfhh"
+
+      
+    }).expect(400);
 
 });
 
 it ('creates the ticket with valid inputs ' , async()=>{
+  const cookie =  global.signup();
+    const response = await request(app).post('/api/tickets').set('Cookie' , cookie)
+    .send({
+      title : 'that is  a title' ,
+      price: 232
+      
+    }).expect(201);
 
-});
-
-it ('has a route Handler listening to /api/tickets for post request ' , async()=>{
-
-});
-
-it ('has a route Handler listening to /api/tickets for post request ' , async()=>{
-
-});
-
-it ('has a route Handler listening to /api/tickets for post request ' , async()=>{
-
-});
-
-it ('has a route Handler listening to /api/tickets for post request ' , async()=>{
 
 });
