@@ -6,18 +6,32 @@ import { DatabaseConnectionError } from "@eltoo-tickets/common";
 import  request  from "supertest";
 import { app } from "../app";
 
+
+import  Jwt   from "jsonwebtoken";
+import { env } from "../config/env";
 declare global{
-  var signup : ()=>Promise<string[]>; 
+  var signup : ()=>string[]; 
 }
 
-global.signup= async()=>{
-  const email = 'test@test.com' ; 
-  const password = 'password'; 
-  const responce = await request(app).post('/api/users/signup').send({email,password}).expect(201);
+global.signup= ()=>{
+  // build a JWT payload {id , email}
+  const payload = {
+    id : '5353k35k34' , 
+    email : 'test@test.com'
+  }
+  // create the JWT 
+  const myJWT =   Jwt.sign(payload, env.jwtKey);
+  // build session Object . {jwt : myjwt}
+  const session  = {
+    jwt : myJWT
+  }
+  // turn that session into JSON 
+  const sessionJson = JSON.stringify(session);
+  // take JSON and encode it as base64
+  const base64 = Buffer.from(sessionJson).toString('base64')
 
-  const cookie = responce.get('Set-Cookie');
-  if (!cookie) throw new Error('Expected cookie but got undefined');
-  return cookie; 
+  // return a string thats the cookie with the encoded data
+  return [`session=${base64}`];
 }
 jest.setTimeout(60000);
 

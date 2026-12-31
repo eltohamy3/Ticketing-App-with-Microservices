@@ -17,7 +17,7 @@
     ]
   },
   "dependencies": {
-    "@eltoo-tickets/common": "^1.0.3",
+    "@eltoo-tickets/common": "^1.0.5",
     "@types/cookie-session": "^2.0.49",
     "@types/express": "^5.0.6",
     "@types/jsonwebtoken": "^9.0.10",
