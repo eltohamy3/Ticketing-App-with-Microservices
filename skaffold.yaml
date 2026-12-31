@@ -29,7 +29,14 @@ build:
             src: "**/*.js"
           - dest: .
             src: "**/*.css"
-
+    - image: eltooeltoo/tickets
+      context: tickets
+      docker:
+        dockerfile: Dockerfile
+      sync:
+        manual:
+          - dest: .
+            src: 'src/**/*.ts'
     # - image: eltooeltoo/comments
     #   context: comments
     #   docker:

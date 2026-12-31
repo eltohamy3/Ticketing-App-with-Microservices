@@ -8,7 +8,7 @@ export const  ConnectDatabase = async ()=>{
 
   for (let attempt = 1; attempt <= maxAttempts; attempt++) {
     try {
-      await mongoose.connect(env.databaseUrl || 'mongodb://auth-mongo-srv:27017/auth', { serverSelectionTimeoutMS: 5000 });
+      await mongoose.connect(env.databaseUrl , { serverSelectionTimeoutMS: 5000 });
       console.log("Connected to MongoDB successfully");
       break;
     } catch (err) {

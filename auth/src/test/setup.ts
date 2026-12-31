@@ -2,7 +2,7 @@ import { MongoMemoryServer } from "mongodb-memory-server";
 import { beforeAll, jest  , afterAll, beforeEach} from "@jest/globals";
 
 import mongoose from "mongoose";
-import { DatabaseConnectionError } from "../errors/database-connection-error";
+import { DatabaseConnectionError } from "@eltoo-tickets/common";
 import  request  from "supertest";
 import { app } from "../app";
 
