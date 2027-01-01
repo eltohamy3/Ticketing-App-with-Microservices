@@ -6,6 +6,7 @@ import {
   requireAuth,
   validateRequest,
 } from "@eltoo-tickets/common";
+import { Ticket } from "../models/ticket";
 const route = express.Router();
 
 route.post(
@@ -23,8 +24,15 @@ route.post(
   validateRequest,
   async (req: Request, res: Response, next: NextFunction) => {
     // creating a ticket
+    const title :string = req.body.title; 
+    const price : number = req.body.price ;
+    const userId:string = req.currentUser?.id !; 
+    const ticket = Ticket.build({
+      title , price , userId
+    });
+    await ticket.save();
 
-    res.status(201).send({});
+    res.status(201).send({ticket});
   },
 );
 

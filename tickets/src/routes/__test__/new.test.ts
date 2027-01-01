@@ -3,6 +3,7 @@ import { expect, it } from '@jest/globals';
 
 import { app } from '../../app' 
 import { NotAuthorizedError } from "@eltoo-tickets/common";
+import { Ticket } from "../../models/ticket";
 
 
 it ('has a route Handler listening to /api/tickets for post request ' , async()=>{
@@ -47,19 +48,19 @@ it ('returns an error if an invalid price is provided ' , async()=>{
       title : 'that is  a title',
       price :"hfhh"
 
-      
     }).expect(400);
 
 });
 
 it ('creates the ticket with valid inputs ' , async()=>{
-  const cookie =  global.signup();
-    const response = await request(app).post('/api/tickets').set('Cookie' , cookie)
+     let tickets = await Ticket.find({});
+     expect(tickets.length).toEqual(0);
+     await request(app).post('/api/tickets').set('Cookie' , global.signup())
     .send({
       title : 'that is  a title' ,
       price: 232
-      
     }).expect(201);
-
+      tickets = await Ticket.find({});
+     expect(tickets.length).toEqual(1);
 
 });
