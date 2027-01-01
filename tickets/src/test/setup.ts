@@ -9,10 +9,18 @@ import { app } from "../app";
 
 import  Jwt   from "jsonwebtoken";
 import { env } from "../config/env";
+import { Ticket } from "../models/ticket";
 declare global{
   var signup : ()=>string[]; 
+  var createTicket: ()=>Promise<string> ;
 }
-
+global.createTicket=async()=>{
+  const title = 'test title';
+  const price ='20' ;
+  const response = await request(app).post('/api/tickets').set('Cookie' , global.signup()).send({title,price}).expect(201) ;
+  const ticketId : string = response.body.id; 
+  return ticketId ;
+}
 global.signup= ()=>{
   // build a JWT payload {id , email}
   const payload = {

@@ -9,6 +9,8 @@ import cookieSession from "cookie-session";
 import { currentUser, errorHandeler , NotFoundError } from "@eltoo-tickets/common";;
 import { env } from "./config/env";
 import { createTicketRouter } from "./routes/new";
+import { showTicketRouter } from "./routes/show";
+import { indexTicketRouter } from "./routes";
 const app = express();
 
 
@@ -23,7 +25,8 @@ app.use(cookieSession({
 
 }));
 app.use(currentUser);
-
+app.use(showTicketRouter);
+app.use(indexTicketRouter);
 app.use(createTicketRouter);
 app.all("*", (req, res, next) => {
   throw new NotFoundError();

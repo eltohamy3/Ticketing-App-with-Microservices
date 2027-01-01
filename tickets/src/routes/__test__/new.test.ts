@@ -55,11 +55,12 @@ it ('returns an error if an invalid price is provided ' , async()=>{
 it ('creates the ticket with valid inputs ' , async()=>{
      let tickets = await Ticket.find({});
      expect(tickets.length).toEqual(0);
-     await request(app).post('/api/tickets').set('Cookie' , global.signup())
+    await request(app).post('/api/tickets').set('Cookie' , global.signup())
     .send({
       title : 'that is  a title' ,
       price: 232
     }).expect(201);
+    // console.log(res.body) ;
       tickets = await Ticket.find({});
      expect(tickets.length).toEqual(1);
 
